@@ -21,3 +21,6 @@ function renderList(items) {
 }
 const catalog = document.getElementById("catalog");
 catalog.innerHTML = renderList(products);
+
+
+

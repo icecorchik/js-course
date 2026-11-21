@@ -1,12 +1,7 @@
-const testProducts = [
-    ...products,
-    { id: 'xss-demo', name: '<img src=x onerror=alert(1)>', price: 0 },
-];
-
 const safeList = document.getElementById('safe-list');
 const fragment = document.createDocumentFragment();
 
-for (const product of testProducts) {
+for (const product of products) {
     const li = document.createElement('li');
     li.className = 'product';
 
@@ -24,6 +19,6 @@ for (const product of testProducts) {
 safeList.append(fragment);
 
 const htmlList = document.getElementById('html-list');
-htmlList.innerHTML = testProducts.map((product) =>
+htmlList.innerHTML = products.map((product) =>
     `<li class="product">${product.name} <span class="price">${product.price} ₽</span></li>`
 ).join('');
